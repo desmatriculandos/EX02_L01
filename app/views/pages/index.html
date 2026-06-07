@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia da semana</title>
+</head>
+
+<body>
+    <main>
+        <h1>Dia da semana</h1>
+        <form action="/semana" method="post">
+            <label for="inumero">Dia da semana:</label>
+            <input type="number" name="numero" id="inumero" placeholder="Digite o dia da semana:"
+                value="<%= valores.numero %>">
+            <button type="submit">Enviar</button> <br>
+        </form>
+
+        <% if (!retorno) { %>
+            <h3>Não temos dados de retorno</h3>
+            <% } else { %>
+                <h3>Temos dados de retorno</h3>
+                <output name="saida" for="inumero">
+                    <%= retorno.diaDaSemana %>
+                </output>
+                <% } %>
+                    <% if (!ehValido) {%>
+                        <h3>Digite um número válido!</h3>
+                        <% } %>
+    </main>
+</body>
+
+</html>
