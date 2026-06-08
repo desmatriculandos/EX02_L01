@@ -9,6 +9,9 @@
 
 <body>
     <main>
+        <% var erros = typeof erros !== 'undefined' ? erros : null; %>
+        <% var retorno = typeof retorno !== 'undefined' ? retorno : null; %>
+        <% var ehValido = typeof ehValido !== 'undefined' ? ehValido : true; %>
         <h1>Dia da semana</h1>
         <form action="/semana" method="post">
             <label for="inumero">Dia da semana:</label>
@@ -16,18 +19,28 @@
                 value="<%= valores.numero %>">
             <button type="submit">Enviar</button> <br>
         </form>
-
+        <% if (erros && erros.errors && erros.errors.length) { %>
+            <div class="error-messages">
+                <h3>Erros de validação:</h3>
+                <ul>
+                    <% erros.errors.forEach(function(erro) { %>
+                        <li><%= erro.msg %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        <% } %>
         <% if (!retorno) { %>
             <h3>Não temos dados de retorno</h3>
-            <% } else { %>
-                <h3>Temos dados de retorno</h3>
-                <output name="saida" for="inumero">
-                    <%= retorno.diaDaSemana %>
-                </output>
-                <% } %>
-                    <% if (!ehValido) {%>
-                        <h3>Digite um número válido!</h3>
-                        <% } %>
+        <% } else { %>
+            <h3>Temos dados de retorno</h3>
+            <output name="saida" for="inumero">
+                <%= retorno.diaDaSemana %>
+            </output>
+        <% } %>
+
+        <% if (!ehValido && retorno === null) { %>
+            <h3>Digite um número válido!</h3>
+        <% } %>
     </main>
 </body>
 
